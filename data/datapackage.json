@@ -1,0 +1,78 @@
+{
+  "profile": "data-package",
+  "name": "air-cargo-russia-handbook-data",
+  "title": "Сроки авиадоставки грузов из Шереметьево и направления: данные КаргоБукинг",
+  "description": "Сводка фактических сроков авиадоставки грузов из Москвы (Шереметьево) по направлениям: медиана часов от приёма груза на складе до готовности к выдаче в аэропорту назначения. Замеры КаргоБукинг по собственным отправкам. Без цен, без номеров рейсов и накладных.",
+  "version": "2026.12",
+  "created": "2026-12-15",
+  "homepage": "https://github.com/cargobooking/air-cargo-russia-handbook",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "КаргоБукинг (ООО «КаргоБукинг»)",
+      "email": "info@cargobooking.ru",
+      "path": "https://cargobooking.ru",
+      "role": "author"
+    }
+  ],
+  "keywords": ["авиаперевозка грузов", "сроки доставки", "Шереметьево", "air cargo", "transit time", "Russia"],
+  "resources": [
+    {
+      "name": "sroki-po-napravleniyam",
+      "path": "sroki-po-napravleniyam.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {"delimiter": ",", "header": true},
+      "description": "Медианный срок по направлению за период замера. Срок: от приёма груза на складе в Шереметьево до отметки терминала прилёта «Груз готов к выдаче», а без неё «Груз принят с рейса». Строка есть, если отправок 5 и больше.",
+      "schema": {
+        "fields": [
+          {"name": "dest_iata", "type": "string", "description": "Код аэропорта назначения IATA, 3 латинские буквы", "constraints": {"required": true, "pattern": "^[A-Z]{3}$"}},
+          {"name": "city_ru", "type": "string", "description": "Город назначения по-русски"},
+          {"name": "period_from", "type": "date", "description": "Первый день периода замера (дата приёма груза)"},
+          {"name": "period_to", "type": "date", "description": "Последний день периода замера (дата приёма груза)"},
+          {"name": "shipments", "type": "string", "description": "Число отправок в замере диапазоном: 5-9, 10-29 или 30+", "constraints": {"enum": ["5-9", "10-29", "30+"]}},
+          {"name": "median_hours", "type": "number", "description": "Медиана срока, часы, один знак после точки"},
+          {"name": "p25_hours", "type": "number", "description": "Нижняя четверть срока, часы; пусто, если отправок меньше 10"},
+          {"name": "p75_hours", "type": "number", "description": "Верхняя четверть срока, часы; пусто, если отправок меньше 10"}
+        ],
+        "primaryKey": ["dest_iata", "period_from", "period_to"]
+      }
+    },
+    {
+      "name": "sroki-po-napravleniyam-json",
+      "path": "sroki-po-napravleniyam.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "description": "То же, что sroki-po-napravleniyam.csv, в JSON: определение срока, период, правило отбора и строки сводки."
+    },
+    {
+      "name": "napravleniya",
+      "path": "napravleniya.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "dialect": {"delimiter": ",", "header": true},
+      "description": "Направления из Москвы (Шереметьево), по которым на сайте КаргоБукинг есть страница. Сдвиг часового пояса от Москвы на декабрь 2026 года.",
+      "schema": {
+        "fields": [
+          {"name": "dest_iata", "type": "string", "description": "Код аэропорта назначения IATA", "constraints": {"required": true, "pattern": "^[A-Z]{3}$"}},
+          {"name": "city_ru", "type": "string", "description": "Город по-русски"},
+          {"name": "country_ru", "type": "string", "description": "Страна по-русски"},
+          {"name": "tz_shift_hours", "type": "number", "description": "Разница местного времени с московским, часы (плюс: местное время впереди); на декабрь 2026 года"},
+          {"name": "loading", "type": "string", "description": "Способ загрузки, если он указан на странице направления: «навалом» (места кладут в багажный отсек по одному); пусто, если способ зависит от типа самолёта"}
+        ],
+        "primaryKey": ["dest_iata"]
+      }
+    }
+  ]
+}

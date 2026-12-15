@@ -1,0 +1,90 @@
+{
+ "title": "Сроки авиадоставки грузов из Шереметьево по направлениям: сводка замеров КаргоБукинг",
+ "definition": "Срок: от приёма груза на складе в Шереметьево до отметки терминала прилёта «Груз готов к выдаче», а без неё «Груз принят с рейса». Часы.",
+ "period_from": "2026-08-16",
+ "period_to": "2026-12-13",
+ "rule": "Медиана показана, если отправок на направление 5 и больше; четверти, если 10 и больше. Число отправок диапазоном.",
+ "source": "КаргоБукинг, собственные отправки, отметки трекинга грузового терминала. Лицензия CC BY 4.0.",
+ "rows": [
+  {
+   "dest_iata": "NJC",
+   "city_ru": "Нижневартовск",
+   "period_from": "2026-08-16",
+   "period_to": "2026-12-13",
+   "shipments": "10-29",
+   "median_hours": 11.4,
+   "p25_hours": 10.7,
+   "p75_hours": 17.1
+  },
+  {
+   "dest_iata": "OVB",
+   "city_ru": "Новосибирск",
+   "period_from": "2026-08-16",
+   "period_to": "2026-12-13",
+   "shipments": "10-29",
+   "median_hours": 16.1,
+   "p25_hours": 14.0,
+   "p75_hours": 21.7
+  },
+  {
+   "dest_iata": "IKT",
+   "city_ru": "Иркутск",
+   "period_from": "2026-08-16",
+   "period_to": "2026-12-13",
+   "shipments": "5-9",
+   "median_hours": 17.0,
+   "p25_hours": null,
+   "p75_hours": null
+  },
+  {
+   "dest_iata": "ALA",
+   "city_ru": "Алматы",
+   "period_from": "2026-08-16",
+   "period_to": "2026-12-13",
+   "shipments": "10-29",
+   "median_hours": 19.6,
+   "p25_hours": 16.6,
+   "p75_hours": 21.8
+  },
+  {
+   "dest_iata": "AER",
+   "city_ru": "Сочи",
+   "period_from": "2026-08-16",
+   "period_to": "2026-12-13",
+   "shipments": "5-9",
+   "median_hours": 20.6,
+   "p25_hours": null,
+   "p75_hours": null
+  },
+  {
+   "dest_iata": "PKC",
+   "city_ru": "Петропавловск-Камчатский",
+   "period_from": "2026-08-16",
+   "period_to": "2026-12-13",
+   "shipments": "10-29",
+   "median_hours": 26.3,
+   "p25_hours": 25.1,
+   "p75_hours": 29.9
+  },
+  {
+   "dest_iata": "UUS",
+   "city_ru": "Южно-Сахалинск",
+   "period_from": "2026-08-16",
+   "period_to": "2026-12-13",
+   "shipments": "30+",
+   "median_hours": 30.3,
+   "p25_hours": 27.8,
+   "p75_hours": 35.1
+  },
+  {
+   "dest_iata": "VVO",
+   "city_ru": "Владивосток",
+   "period_from": "2026-08-16",
+   "period_to": "2026-12-13",
+   "shipments": "30+",
+   "median_hours": 35.2,
+   "p25_hours": 30.8,
+   "p75_hours": 39.5
+  }
+ ]
+}
